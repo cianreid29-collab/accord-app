@@ -1,5 +1,7 @@
 # Accord • Piano et visualisation MIDI
 
+[Télécharger Accord pour Mac · préversion universelle](APPLICATION/)
+
 Une application inspirée de MIDIVisualizer permettant des fonctionnalités pédagogiques à la pratique du piano en classe et en cours d'éducation musicale.
 
 **Version expérimentale 0.4** · [Découvrir l’atelier](ATELIER.txt) · [Crédits et licences](LICENCES.txt)

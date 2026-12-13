@@ -12,3 +12,4 @@ Construction expérimentale sur Linux dans ce dossier. Reconstruire index.html a
     makensis setup.nsi
 
 Zig 0.14.1 pour la compilation de l’horloge indépendante sous GPL v2 ou ultérieure. Ses sources et licences sont incluses dans Link-source.zip. Vérifier les conditions de diffusion de chaque composant avant toute publication. La signature locale ne certifie pas l’identité de l’éditeur.
+La génération de l’icône macOS nécessite Pillow.

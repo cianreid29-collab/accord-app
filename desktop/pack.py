@@ -29,6 +29,8 @@ if sys.argv[1]=='mac':
    p.update(CFBundleVersion='0.4.0',CFBundleShortVersionString='0.4.0',LSApplicationCategoryType='public.app-category.music',NSMicrophoneUsageDescription='Enregistrer une prise dans Accord.',NSLocalNetworkUsageDescription='Synchroniser le looper avec Link.')
   f.write_bytes(pl.dumps(p))
   if bundle!=d:bundle.rename(bundle.with_name(new+'.app'))
+ run(sys.executable,'icon.py')
+ s.copy('Accord.icns',r/'electron.icns')
  run('./rcodesign','sign',d)
  run('zip','-1qry','../../output/APPLICATIONS/macOS/Accord-macOS-universel.zip',d)
 else:
