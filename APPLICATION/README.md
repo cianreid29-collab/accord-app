@@ -1,6 +1,6 @@
 # Accord pour Mac
 
-[**Télécharger Accord.app au format ZIP**](https://github.com/cianreid29-collab/accord-app/releases/download/v0.4.0-dev.1/Accord-Mac-0.4.0-dev.1.zip)
+[**Télécharger Accord.app au format ZIP**](https://github.com/cianreid29-collab/accord-app/raw/refs/heads/develop/APPLICATION/Accord-Mac-0.4.0-dev.1.zip)
 
 Version de développement 0.4.0-dev.1 · macOS 13 ou plus récent · Apple Silicon et Intel
 
@@ -14,4 +14,4 @@ L’app embarque son moteur audio et MIDI. Aucun serveur local ni installation d
 
 Cette préversion est signée localement sans certificat Developer ID et sans notarisation Apple. Son lancement sur Mac reste à tester. Si macOS indique que le développeur est non identifié, vérifie la provenance du fichier et consulte [les indications d’Apple](https://support.apple.com/fr-fr/102445). Si le système signale une app endommagée, ne force pas son ouverture.
 
-Le ZIP est hébergé dans les préversions GitHub pour préserver les liens internes et les permissions de l’application. Le bouton « Download ZIP » du dépôt fournit les sources. [Empreinte SHA-256 du téléchargement](SHA256SUMS.txt) · [Guide de l’atelier](../ATELIER.txt)
+Le ZIP est stocké dans ce dossier avec Git LFS pour préserver les liens internes et les permissions de l’application. Le bouton « Download ZIP » du dépôt fournit les sources. [Empreinte SHA-256 du téléchargement](SHA256SUMS.txt) · [Guide de l’atelier](../ATELIER.txt)
