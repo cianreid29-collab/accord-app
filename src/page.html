@@ -1,0 +1,139 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Accord · Piano</title><style>CSS_HERE</style></head>
+<body class="home"><div id="welcome" class="boot" aria-label="Accueil Accord">
+  <div class="sky" aria-hidden="true">
+    <svg id="ribbons" preserveAspectRatio="none" viewBox="0 0 1600 850">
+      <defs><linearGradient id="tints"><stop stop-color="#4cffda"/><stop offset=".34" stop-color="#2ab69d" stop-opacity=".12"/><stop offset=".52" stop-opacity=".08" stop-color="#6280ad"/><stop offset=".68" stop-opacity=".22" stop-color="#8976ff"/><stop offset="1" stop-color="#c196ff"/></linearGradient></defs>
+      <g fill="none" stroke="url(#tints)" id="strands"></g>
+    </svg>
+    <div id="specks"></div>
+  </div>
+  <div class="lobbyTools">
+    <button id="homeMidi" class="glass" title="Connexion et diagnostic MIDI"><i data-i="piano"></i><span id="homeState">Clavier MIDI</span><em></em></button>
+    <button id="homeInfo" class="glass" title="Aide et crédits" aria-label="Aide et crédits"><i data-i="circle-help"></i></button>
+  </div>
+  <div class="lobbyBody">
+    <div class="signature" id="signature" aria-label="Accord">
+      <svg viewBox="0 0 64 60" aria-hidden="true"><defs><linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="0" x2="24" y1="4" y2="51"><stop stop-color="#e4fff7"/><stop offset=".6" stop-color="#6bffdb"/><stop offset="1" stop-color="#43d7bf"/></linearGradient></defs>
+        <g stroke="url(#ice)" stroke-linecap="round" stroke-width="8"><path d="M8 34v12"/><path d="M20 20v20"/><path d="M32 8v39"/><path d="M44 19v15"/><path d="M56 28v18"/></g>
+      </svg><span>Accord</span>
+    </div>
+    <div class="greeting">Choisis ton mode de jeu</div>
+    <div class="doors">
+      <button class="door directDoor" id="startLive">
+        <span class="artBox" aria-hidden="true"><span class="aura"></span><svg viewBox="0 0 500 260" preserveAspectRatio="none" class="trails"></svg><img alt="" src="data:image/webp;base64,PIANO_HERE"></span>
+        <span class="doorText"><span class="doorTitle">Direct</span><span class="desc">Joue librement, visualise tes notes et enregistre tes idées.</span></span>
+        <span class="advance"><i data-i="arrow-right"></i></span>
+      </button>
+      <button class="door studyDoor" id="startStudy">
+        <span class="artBox" aria-hidden="true"><span class="aura"></span><svg viewBox="0 0 500 260" preserveAspectRatio="none" class="trails"></svg><img alt="" src="data:image/webp;base64,TREBLE_HERE"></span>
+        <span class="doorText"><span class="doorTitle">Apprentissage</span><span class="desc">Suis la partition et travaille chaque passage à ton rythme.</span></span>
+        <span class="advance"><i data-i="arrow-right"></i></span>
+      </button>
+    </div>
+    <button id="openHome" class="glass"><i data-i="folder-open"></i>Importer un fichier MIDI</button>
+    <div id="homeWarning" hidden></div>
+  </div>
+  <div class="lobbyFooter"><span>Inspiré de <a href="https://github.com/kosua20/MIDIVisualizer" target="_blank" rel="noopener">MIDIVisualizer</a> de Simon Rodriguez</span><button id="playIntro" title="Revoir l’animation"><i data-i="rotate-ccw"></i>Revoir l’intro</button></div>
+  <button id="skipIntro">Passer l’intro<i data-i="chevron-right"></i></button>
+</div>
+<header><nav class="wrap"><button class="brand" id="homeBrand" title="Retour à l’accueil" aria-label="Retour à l’accueil"><svg viewBox="0 0 42 38" width="38" height="38" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"><path d="M5 22v8M13 13v13M21 5v25M29 12v10M37 18v12"/></svg>Accord</button>
+<div class="switch" id="tabs"><button id="live" aria-pressed="false"><i data-i="radio"></i>Direct</button><button id="song" aria-pressed="true"><i data-i="music"></i>Apprentissage</button></div><button id="create" class="outline"><i data-i="music"></i>Créer</button><button id="studio" class="outline" title="Studio · MIDI et audio"><i data-i="audio-lines"></i><span>Studio</span></button><button id="midi" class="outline"><i data-i="piano"></i><span id="state">Clavier MIDI</span><em></em></button>
+<button id="open" class="primary"><i data-i="folder-open"></i>Importer<span> un MIDI</span></button><input hidden type="file" id="file" accept=".mid,.midi,.json">
+<button id="info" class="icon" title="Aide et crédits"><i data-i="circle-help"></i></button></nav><div hidden id="captureLine"><i data-i="mic"></i><span id="audioName"></span><button id="stopWav">Arrêter WAV</button><button id="closeAudio">Couper l’entrée</button></div></header>
+<main class="wrap">
+<section id="liveBar" hidden><div><h1>Jeu libre</h1><div id="liveNote">Joue sur le piano ou connecte ton clavier MIDI</div></div><button class="outline" id="showLoop" aria-pressed="false"><i data-i="rotate-ccw"></i>Looper</button><button class="outline" id="record"><em></em><span>Enregistrer en MIDI</span></button><button id="replay" class="outline" disabled>Revoir la prise</button></section>
+<div id="layers" hidden>
+<div class="line"><button class="primary" id="layerStart">Enregistrer</button><button id="layerPlay" class="outline">Lire</button>
+<select id="bars" aria-label="Longueur"><option value="1">1 mesure</option><option value="2" selected>2 mesures</option><option value="4">4 mesures</option><option value="8">8 mesures</option></select>
+<label><input id="pulseRate" type="number" min="25" max="240" value="96"> BPM</label>
+<button id="tick" aria-pressed="true" class="outline">Clic</button>
+<button id="syncLink" class="outline" aria-pressed="false" title="Partager le tempo sur le réseau local">Link</button>
+<span id="peers"></span><span class="space"></span><button id="toMix" class="outline">Vers le mixage →</button></div>
+<div id="pulse"><div></div></div><div class="line"><span id="phase">Enregistre une première couche après le décompte.</span><span class="space"></span><span id="stacks"></span><button id="undoLayer">Retirer la dernière</button></div></div>
+<section class="top">
+<button id="pick" title="Changer de morceau">
+<svg class="art" viewBox="0 0 100 100"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#635bbb"/><stop offset=".48" stop-color="#efbad1"/><stop offset=".55" stop-color="#ffc89e"/><stop offset="1" stop-color="#7e6cc5"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H100V100H0Z"/><circle fill="#fff1ce" cx="65" cy="40" r="15"/><path fill="#8f72af" d="M0 30l15-3 23 14 9-4 18 10 18-11 17 2v23H0Z"/><path fill="#55518d" d="M0 32l18 6 14 10 28 11H0M100 31L82 44 66 50 53 57H100"/><path stroke="#ffdfb6" stroke-width="1.5" d="M51 60h22m-14 3h10m-15 4h21m-15 4h12m-7 4h9m-17 3h15"/><path fill="#252852" d="M0 42l14 3 19 13 12 3H0M100 41L90 49 68 58h32M0 70l29-2 15 7 11 2-38 3 20 3 26 14 37-27v30H0"/><g fill="#101a39" id="trees"></g></svg>
+<div><h1><span id="titleText">Ode à la joie</span><i data-i="chevron-down"></i></h1><div id="subtitle"></div></div></button>
+<div class="controls"><div class="switch"><button id="listen" aria-pressed="true"><i data-i="headphones"></i>Écouter</button><button id="learn" aria-pressed="false"><i data-i="piano"></i>Pratiquer</button></div>
+<label class="outline" id="hands"><i data-i="hand"></i><select id="hand" aria-label="Mains"><option value="both">Deux mains</option><option value="r">Main droite</option><option value="l">Main gauche</option></select><i data-i="chevron-down"></i></label></div>
+</section>
+<div id="solo" hidden><label for="parts">Partie</label><select id="parts"></select><label id="playAlong" hidden><input type="checkbox" id="minusOne"> Je joue cette partie avec les autres pistes</label><small id="scoreTip"></small></div><section class="instrument">
+<div id="paper">
+<button class="navPage icon" id="back" title="Quatre mesures précédentes"><i data-i="chevron-left"></i></button>
+<div id="sheet"><div id="stash"><div id="masterScore"></div></div><div id="clefs"></div><div id="windowScore"><div id="score"></div><div id="cursor"></div></div></div>
+<button class="navPage icon" id="forward" title="Quatre mesures suivantes"><i data-i="chevron-right"></i></button></div>
+<div id="stage"><canvas id="roll"></canvas><div class="overlay"><div class="legend"><span id="leftDot">Main gauche</span><span id="rightDot">Main droite</span></div>
+<div id="tip" hidden></div><div class="tools"><button id="stopVideo" hidden>■ Vidéo</button><button id="unproject" class="icon" title="Afficher les commandes"><i data-i="eye"></i></button><button id="settings" class="icon" title="Visualisation et exports"><i data-i="sliders-horizontal"></i></button><button id="names" class="icon" title="Noms des notes" aria-pressed="true"><i data-i="case-sensitive"></i></button><button id="expand" class="icon" title="Plein écran"><i data-i="maximize"></i></button></div></div></div>
+<div id="keys"></div>
+</section>
+<section class="player">
+<div class="timeline"><time id="elapsed"></time><input type="range" min="0" step=".001" id="seek" aria-label="Position"><time id="duration"></time></div>
+<div class="bar">
+<div class="side"><button id="repeat" class="outline"><i data-i="repeat"></i><span id="loopText">Boucle</span></button>
+<div id="measure"></div></div>
+<div class="center"><button id="prev" class="icon" title="Mesure précédente"><i data-i="skip-back"></i></button><button class="primary" id="play" title="Lecture (espace)"><i data-i="play"></i></button><button id="next" class="icon" title="Mesure suivante"><i data-i="skip-forward"></i></button></div>
+<div class="side right"><div class="step"><button class="icon" id="minus" title="Ralentir"><i data-i="minus"></i></button><label><input id="tempo" type="number" min="25" max="240" value="86" aria-label="Tempo"> <small>BPM</small></label><button class="icon" id="plus" title="Accélérer"><i data-i="plus"></i></button></div>
+<div class="volume"><button class="icon" id="mute" title="Son"><i data-i="volume-2"></i></button><input type="range" id="vol" min="0" max="100" value="76" aria-label="Volume"></div></div></div>
+</section>
+<footer>Avec nos remerciements à <a href="https://github.com/kosua20/MIDIVisualizer">Simon Rodriguez · MIDIVisualizer</a><button id="credits">Crédits et licences</button></footer>
+</main>
+<dialog id="dialog"><form method="dialog"><button class="close icon" title="Fermer"><i data-i="x"></i></button></form>
+<div id="prefs"><h2>Visualisation</h2><p><label><input id="project" type="checkbox"> Projection sans commandes (touche I)</label></p>
+<p><label>Gauche <input type="color" id="lc" value="#b79bff"></label> <label>Droite <input type="color" id="rc" value="#58efc7"></label> <label>Fond <input type="color" id="bg" value="#151927"></label></p>
+<p><label><input id="spark" type="checkbox" checked> Particules</label> <label><input type="checkbox" id="grid" checked> Grille</label> <label><input type="checkbox" id="showKeys" checked> Clavier</label></p>
+<p><label><input id="wide" type="checkbox"> 88 touches en mode Partition</label><br><label><input id="hide" type="checkbox"> Masquer la portée</label></p>
+<label>Longueur des notes<input type="range" min="50" max="200" value="100" id="zoom"></label>
+<p><button class="outline" id="png"><i data-i="camera"></i>Image PNG</button></p><button class="outline" id="video"><i data-i="video"></i>Enregistrer une vidéo</button>
+<p><button class="outline" id="ini">Exporter le style pour MIDIVisualizer</button></p><p>La capture comprend le rouleau et le clavier visible. La vidéo enregistre le piano interne et toute entrée audio activée.</p></div>
+<div id="help"><h2>Jouer avec Accord</h2><p>En mode Pratiquer, lance la lecture ou joue la première note éclairée. Le curseur attend les bonnes touches. Pour un accord, tu peux les jouer une à une.</p><p>Clique sur le logo Accord pour revenir à l’accueil. Dans Studio, Audio permet de sélectionner un micro ou un retour de Live, de traiter le son et de comparer deux prises WAV. Utilise un casque pour le retour audio.</p><p>En mode Direct, les notes montent pendant que tu joues. Espace tient la pédale. La touche I masque ou affiche les commandes. En plein écran, bouge la souris pour les retrouver.<br>Branche un clavier puis clique sur Clavier MIDI, ou joue directement sur le piano à l’écran.</p>
+<p><b>Clavier AZERTY</b><br>Q S D F G H J K jouent de Do à Do. Z E T Y U jouent les touches noires. Les flèches ↑ ↓ changent d’octave. Espace lance ou met en pause.</p>
+<p>Choisis un morceau en cliquant sur son titre. Clique sur la partition pour te déplacer. Pour les fichiers importés, avec deux pistes, les mains sont estimées selon la hauteur moyenne. Sinon, elles sont séparées au Do central.</p>
+<h3>Merci à Simon Rodriguez</h3><p>Son travail sur <a href="https://github.com/kosua20/MIDIVisualizer">MIDIVisualizer</a> et le partage de son code ont permis d’adapter la disposition du clavier pour la classe. Accord est un projet indépendant créé grâce au « vibe coding », en décrivant des intentions pédagogiques et en programmant avec l’aide de l’IA.</p>
+<p>Piano à queue enregistré par Alexander Holm, <a href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> · CC BY 3.0.</p><button id="export" class="outline">Exporter le passage MIDI</button>
+<details><summary>Licences</summary><pre>LICENSES_HERE</pre></details></div>
+<div id="choose"><h2>Morceaux</h2><button class="choice" id="reflets">Reflets <small>Orchestration · 4 parties</small></button><button class="choice" id="ode">Ode à la joie <small>Ludwig van Beethoven</small></button><button class="choice" id="frere">Frère Jacques <small>Traditionnel</small></button><button class="choice" id="import">Importer un fichier MIDI ou JSON</button></div>
+<div id="range"><h2>Boucle de travail</h2><p>Choisis les mesures à répéter.</p><label>De <input type="number" id="from" min="1"></label> <label>à <input type="number" id="to" min="1"></label><p><button class="primary" id="set">Activer</button> <button class="outline" id="clear">Désactiver</button></p></div>
+<div id="studioPanel">
+<h2>Studio</h2>
+<div class="switch" id="studioTabs"><button id="midiTab" aria-pressed="true"><i data-i="piano"></i>MIDI</button><button id="soundTab" aria-pressed="false"><i data-i="audio-waveform"></i>Audio</button></div>
+<div id="soundPanel" hidden>
+<label>Source audio<select id="micList"><option value="">Micro ou interface par défaut</option></select></label>
+<div class="soundRow"><button class="outline" id="arm">Activer l’entrée</button><label><input id="monitor" type="checkbox" disabled> Écoute au casque</label></div>
+<p id="micMsg" role="status">Pour recevoir le son de Live, choisis l’entrée de bouclage de ton interface ou un câble audio virtuel. Évite de renvoyer le son vers cette même entrée.</p>
+<div id="limits"><div id="levels"><span></span><span></span></div><output id="db">– ∞</output></div>
+<div class="sliders" id="eq">
+<label>Gain<input id="gainIn" type="range" min="-36" max="18" value="0"><output></output></label>
+<label>Graves<input id="low" type="range" min="-12" max="12" value="0"><output></output></label>
+<label>Aigus<input id="high" type="range" min="-12" max="12" value="0"><output></output></label>
+<label>Réverb.<input id="room" type="range" min="0" max="70" value="0"><output></output></label>
+</div>
+<div class="soundRow"><button id="neutral" class="outline">Réinitialiser</button><label><input type="checkbox" id="mixPiano" checked> Inclure le piano dans le WAV</label></div>
+<p><label><input type="checkbox" id="pair"> En Direct, enregistrer le WAV avec la prise MIDI</label></p>
+<div class="studioActions"><button id="runAudio" class="primary">Enregistrer en WAV</button><button id="doneSound" class="outline">Terminé</button></div>
+<small>WAV stéréo 16 bits · 10 min maximum · Effets sur l’entrée externe</small>
+<button id="resave" class="outline" hidden>Télécharger la dernière prise MIDI</button><div id="auditions" hidden><h3>Comparer les deux dernières prises</h3><div id="ab"></div><audio id="reviewSound" controls></audio><p>Les prises restent en mémoire jusqu’à la fermeture. Télécharge celles à conserver.</p></div>
+</div>
+<div id="midiPanel">
+
+<p id="studioStatus"></p><div class="statusPair"><div>Entrée MIDI<strong id="traceIn">Aucune entrée</strong></div><div>Envoi MIDI<strong id="traceOut">Aucune sortie</strong></div></div>
+<label>Sortie vers Ableton Live<select id="busSelect"><option value="">Piano interne uniquement</option></select></label>
+<button class="outline" id="scan">Rechercher les sorties MIDI</button>
+<p id="busHelp">Active un bus virtuel sur ton ordinateur puis autorise le MIDI.</p>
+<label>Répartition des notes<select id="route"><option value="split">Droite → 1 · Gauche → 2</option><option value="tracks">Une piste du morceau par canal</option><option value="0">Canal unique · 1</option><option value="1">Canal unique · 2</option><option value="2">Canal unique · 3</option><option value="3">Canal unique · 4</option><option value="4">Canal unique · 5</option><option value="5">Canal unique · 6</option><option value="6">Canal unique · 7</option><option value="7">Canal unique · 8</option><option value="8">Canal unique · 9</option><option value="9">Canal unique · 10</option><option value="10">Canal unique · 11</option><option value="11">Canal unique · 12</option><option value="12">Canal unique · 13</option><option value="13">Canal unique · 14</option><option value="14">Canal unique · 15</option><option value="15">Canal unique · 16</option></select></label>
+<p id="splitMap"></p>
+<label><input type="checkbox" id="monitorPiano"> Ajouter le piano d’Accord au son externe</label>
+<details><summary>Régler Ableton Live</summary><p>Dans les réglages MIDI, active Track en entrée sur le bus virtuel. Sur chaque piste MIDI, sélectionne ce bus et le canal choisi dans MIDI From. Place Monitor sur In, puis charge ton instrument dans Live. Évite de renvoyer le MIDI vers le même bus.</p>
+<p>Reste sur Accord pour jouer. La sortie se coupe lorsque l’onglet est masqué. Pour enregistrer le son des instruments, choisis une entrée de bouclage dans Audio.</p></details>
+<div class="studioActions"><button class="outline" id="testBus">Test · Do</button><button class="outline" id="silence">Couper les notes</button><button class="primary" id="doneStudio">Terminé</button></div>
+</div>
+</div><div id="connect"><h2>Clavier MIDI</h2><p id="detected"></p><p id="midiText" role="status"></p><div id="ports"></div>
+<div id="probe" hidden><i data-i="activity"></i><span id="eventRead">Joue une note pour tester le clavier.</span></div>
+<div class="midiActions"><button id="retry" class="outline">Réessayer</button><button id="doneMidi" class="primary">Terminé</button></div>
+<details><summary>Vérifier le clavier sur l’ordinateur</summary><p><b>Mac</b> · Dans Configuration audio et MIDI, choisis Fenêtre puis Afficher le studio MIDI. Vérifie que le clavier est visible et actif. Si tu utilises le Bluetooth MIDI, connecte-le dans le studio MIDI.</p>
+<p><b>Windows</b> · Vérifie que le clavier apparaît dans le Gestionnaire de périphériques. Si une autre application l’utilise, ferme-la pour le test.</p>
+<p>Essaie un câble USB de données et branche le clavier directement. Ouvre Accord dans un onglet à part. Si nécessaire, utilise HTTPS ou localhost dans Chrome ou Edge, puis autorise le MIDI.</p></details></div>
+<div id="lab" hidden><h2>Atelier</h2>
+<div id="panes"><button>Sons</button><button>Mixage</button><button>Éditeur</button><button>Orchestre</button><button>Carnet</button></div>
+<section id="bench"></section><div id="labStatus" role="status"></div></div></dialog><div id="notice" role="status" hidden></div>
+<script>LIBRARIES_HERE</script><script>const samples=SAMPLES_HERE,icons=ICONS_HERE;APP_HERE</script></body></html>

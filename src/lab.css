@@ -1,0 +1,32 @@
+#dialog:has(#lab:not([hidden])){width:min(920px,95vw);background:linear-gradient(140deg,#202a39,#131623)}
+.line,#panes,#stacks{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.space{flex:1;overflow-wrap:anywhere}
+#bench,#layers{display:grid;gap:16px;margin:16px 0}
+#layers{padding:16px;background:#191e2d;border-radius:20px}
+#layers[hidden]{display:none}
+#panes button,.mini,#lab input:not([type=range]),#layers input{padding:8px 12px;border-radius:12px;background:#101521}
+#panes button{flex:1}
+#lab button[aria-pressed=true]:not(.texture,.slot),#layers button[aria-pressed=true]{background:var(--mint);color:#10202a}
+#lab small{display:block;color:#bbc4dc}
+.textureGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.texture{display:grid;justify-content:stretch;text-align:left;padding:18px;border:1px solid #ffffff20;background:#101422;border-radius:18px}
+.texture[aria-pressed=true],.texture:hover{border-color:var(--t)}
+.wave{display:flex;gap:2px;height:55px;align-items:center}
+.wave b{background:var(--t);flex:1;border-radius:5px}
+.mixTable,.editRoll{overflow:auto}
+.strip{min-width:685px;display:grid;grid-template-columns:1fr 140px 1fr 1fr 1fr 102px;gap:10px;align-items:center;border-bottom:1px solid #ffffff17;padding:12px 0}
+.strip>*{min-width:0;overflow-wrap:anywhere}
+.strip input{width:100%}
+.strip button{width:42px}
+.labels,#phase,#peers{color:var(--mint)}
+.editRoll{flex:2;min-width:240px}
+.miniScore{flex:1;min-width:180px;background:#faf9f5;color:#111;border-radius:12px}
+.editRow{display:grid;grid-template-columns:40px repeat(var(--count),1fr);height:22px;font-size:11px;background:#30374a}
+.blackRow{background:#24293b}
+.slot{position:relative;border:1px solid #ffffff0a}
+.downBeat{border-left-color:#ffffff60}
+.slot span{position:absolute;left:0;height:90%;background:var(--mint);border-radius:4px;pointer-events:none;z-index:1}
+.slot:hover{background:#888}
+#pulse{background:#ffffff18;height:5px}
+#pulse div{background:var(--mint);height:100%;width:0}
+@media(max-width:1150px){nav.wrap,#liveBar{flex-wrap:wrap;height:auto;padding-block:10px;gap:6px}#tabs{margin:0}}

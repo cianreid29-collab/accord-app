@@ -1,0 +1,78 @@
+ACCORD   /   JEU DIRECT ET APPRENTISSAGE
+
+MAC • SAFARI AVEC CLAVIER USB
+1. Décompresse l’archive. Garde tous les fichiers ensemble.
+2. Le lanceur expérimental utilise Python 3 (3.9 ou plus récent) et CoreMIDI,
+   sans module Python tiers. Ouvre Ouvrir-Accord.command si macOS l’autorise.
+   Tu peux aussi exécuter le script Python lisible depuis Terminal avec la
+   commande python3 suivie d’une espace, puis glisser accord_mac.py dans
+   Terminal pour insérer le chemin et valider. Aucun droit administrateur.
+   Si Python manque ou si le poste bloque le lanceur, choisis Chrome ou Edge.
+3. Le lanceur ouvre Safari sur une adresse locale privée de ton Mac.
+   Garde Terminal ouvert et utilise un seul onglet. Pour quitter, ferme
+   cet onglet puis utilise Ctrl+C dans Terminal.
+4. Clique sur Clavier MIDI. Si plusieurs claviers sont présents, choisis
+   l’entrée à utiliser. Appuie sur une touche et vérifie que la note,
+   le canal et la vélocité apparaissent. Une entrée active à la fois.
+   Clique sur Terminé puis choisis Direct ou Apprentissage.
+5. Pour piloter Live, laisse le lanceur ouvert. Dans Accord > Studio > MIDI,
+   choisis Accord en sortie. Ouvre Live et active Track pour l’entrée Accord.
+   Sur la piste MIDI contenant ton instrument, choisis MIDI From > Accord,
+   puis Monitor > In. Pour commencer, choisis le canal 1 ou All Channels.
+   Test · Do doit allumer le témoin d’entrée de la piste. Le bouton teste
+   l’envoi, pas la réception effective par Live. Si le port manque, rouvre
+   Live en laissant le lanceur fonctionner. Aucun bus IAC n’est nécessaire
+   dans ce mode. Pour les deux mains sur un seul instrument, choisis
+   Canal unique · 1 dans Accord. Lance le mode Direct pour jouer.
+
+MAC OU WINDOWS • CHROME / EDGE
+Le fichier index.html suffit pour le jeu à l’écran et les fichiers MIDI.
+Télécharge-le et ouvre-le dans le navigateur, hors d’un aperçu. Clique
+sur Clavier MIDI et autorise les appareils MIDI dans les réglages du site.
+Si le fichier local est bloqué et que Python 3 est disponible, lance
+python3 serve.py sur Mac ou py serve.py sous Windows depuis ce dossier.
+Ouvre http://127.0.0.1:8765 dans Chrome ou Edge. Ce lanceur sert uniquement
+index.html sur cet ordinateur et n’ajoute pas le MIDI à Safari.
+Pour Live, active le gestionnaire IAC sur Mac ou utilise un port virtuel
+autorisé sous Windows. Choisis-le en sortie dans Accord et en entrée dans
+Live. Garde le clavier physique comme entrée d’Accord. Dans Live, évite
+All Ins et ne renvoie pas le signal vers le même port.
+
+SI AUCUNE NOTE N’ARRIVE
+Sur Mac, lance Configuration audio et MIDI > Fenêtre > Afficher le studio
+MIDI. Vérifie que le clavier est présent et actif. Si tu ne vois rien,
+essaie un câble USB de données et un port direct. Vérifie le pilote et sa
+compatibilité avec ta version de macOS auprès du constructeur. Si Live voit
+le clavier mais pas Accord, vérifie l’onglet, le navigateur, la sélection
+du port et les messages dans Clavier MIDI. Sur les appareils gérés,
+l’administrateur peut restreindre le MIDI ou les périphériques audio.
+
+AUDIO • UNE PRISE STÉRÉO
+Dans Studio > Audio, active l’entrée, autorise le microphone et sélectionne
+la source. Pour récupérer le son de Live, utilise une entrée de bouclage de
+ton interface ou un câble audio virtuel tel que BlackHole 2ch sur Mac.
+Dans Live choisis cette sortie audio, puis sélectionne l’entrée correspondante
+dans Accord. Laisse la sortie système sur le casque. Ne renvoie jamais
+l’audio vers sa propre entrée. Les bus IAC et Accord ne transportent que
+des messages MIDI. Commence avec l’écoute désactivée, puis active-la
+au casque si nécessaire. Surveille le niveau et réduis le gain en cas de
+saturation. Les filtres et la réverbération traitent l’entrée externe.
+Tu peux inclure le piano interne. Le vumètre indique le mix destiné au WAV.
+
+Enregistre jusqu’à 10 minutes en WAV stéréo 16 bits. En Direct, coche
+l’option de prise commune pour déclencher le MIDI et le WAV ensemble.
+Le délai du matériel et de Live n’est pas compensé. Si le navigateur bloque
+un téléchargement, retrouve la dernière prise MIDI et les deux derniers
+WAV dans Studio > Audio. Les boutons A et B changent la prise en cours
+de lecture, sans alignement automatique ni égalisation des volumes.
+Conserve les prises avant de fermer ou de recharger Accord.
+L’entrée reste ouverte quand tu quittes le panneau. Le bandeau d’état
+permet de la couper. Revenir au menu par le logo l’arrête aussi.
+En classe, vérifie les autorisations avant tout enregistrement de voix.
+
+Le programme ne charge pas les VST. Ils restent ouverts dans Live.
+Le lanceur CoreMIDI n’est pas signé. Il a été vérifié avec un moteur
+WebKit et un périphérique simulé sous Linux, sans test sur Mac physique.
+Il échange localement des notes, vélocités et messages de pédale, sans
+SysEx, MIDI Clock, MPE ni compensation de latence. Ferme le lanceur
+pour retirer le port Accord de la liste des périphériques.

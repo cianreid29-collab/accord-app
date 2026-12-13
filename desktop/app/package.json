@@ -1,0 +1,7 @@
+{
+ "name":"accord-piano",
+ "productName":"Accord",
+ "version":"0.4.0",
+ "main":"main.cjs",
+ "description":"Pratique du piano, visualisation MIDI et studio audio"
+}

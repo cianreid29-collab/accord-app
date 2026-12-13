@@ -1,0 +1,11 @@
+Accord 0.4 · version de travail
+
+Choisis Direct et joue. Sur ordinateur, les touches Q Z S E D F T G Y H U J K jouent une gamme chromatique. Pour plusieurs claviers USB, choisis ton entrée dans Clavier MIDI.
+
+Dans Direct, ouvre Looper. Choisis la durée et le tempo puis enregistre après quatre clics. Ajoute une couche au tour suivant. Vers le mixage remplace le morceau courant. Conserve-le d’abord dans le carnet.
+
+Dans les applications installées, Link suit le tempo et la pulsation du looper sur le réseau local. Active Link dans Live puis dans Accord et attends la détection avant de lancer une boucle. Le son, les notes et les commandes de transport restent indépendants.
+
+Créer ouvre les sons de piano, le mixage, l’éditeur par mesure, les groupes et le carnet. Le carnet conserve localement le morceau ouvert, son mixage et les groupes. Les enregistrements audio restent séparés. En classe, privilégie les pseudonymes.
+
+Les lanceurs Python documentés précédemment restent une solution pour la version web. Les applications installées fonctionnent sans Python.
