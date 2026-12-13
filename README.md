@@ -1,5 +1,9 @@
 # Accord • Piano et visualisation MIDI
 
+Une application inspirée de MIDIVisualizer permettant des fonctionnalités pédagogiques à la pratique du piano en classe et en cours d'éducation musicale.
+
+**Version expérimentale 0.4** · [Découvrir l’atelier](ATELIER.txt) · [Crédits et licences](LICENCES.txt)
+
 Ouvrir **index.html** dans Chrome ou Edge sur ordinateur. Le piano, les trois morceaux, les polices et les bibliothèques sont intégrés au fichier. Pas de compte, de serveur distant ni de collecte de données par l’application.
 
 ## Accueil, Mac et audio
